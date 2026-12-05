@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""Crea clase/, clase/examenes/ y PROGRESO.md (desde la plantilla) en la carpeta de la materia."""
+import argparse, os, sys
+
+p = argparse.ArgumentParser()
+p.add_argument("carpeta")
+p.add_argument("materia")
+p.add_argument("--instancia")
+p.add_argument("--tipo", choices=["ejecutable", "numérica", "teórica"])
+a = p.parse_args()
+
+carpeta = os.path.abspath(a.carpeta)
+plantilla = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "references", "plantilla-progreso.md")
+if not os.path.isfile(plantilla):  # antes de crear nada, para no dejar carpetas a medias
+    print(f"Error: falta la plantilla {plantilla}", file=sys.stderr)
+    sys.exit(1)
+for d in ("clase", os.path.join("clase", "examenes")):
+    os.makedirs(os.path.join(carpeta, d), exist_ok=True)
+
+destino = os.path.join(carpeta, "PROGRESO.md")
+if os.path.exists(destino):
+    print(f"PROGRESO.md ya existe en {carpeta}: no se toca.")
+    sys.exit(0)
+
+with open(plantilla, encoding="utf-8") as f:
+    lineas = f.read().split("\n")
+
+# Solo se reemplaza lo que se dio; lo demás conserva el marcador de la plantilla.
+cab = {"- Materia:": a.materia, "- Instancia:": a.instancia, "- Tipo:": a.tipo, "- Carpeta del material:": carpeta}
+for i, l in enumerate(lineas):
+    if l.startswith("# PROGRESO"):
+        lineas[i] = f"# PROGRESO — {a.materia}"
+    for k, v in cab.items():
+        if l.startswith(k) and v:
+            lineas[i] = f"{k} {v}"
+with open(destino, "w", encoding="utf-8") as f:
+    f.write("\n".join(lineas))
+print(f"Creado: {carpeta}/clase/, {carpeta}/clase/examenes/, {destino}")

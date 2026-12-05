@@ -1,0 +1,8 @@
+{
+  "name": "ldevs-study-studio",
+  "description": "Marketplace de LDev con el plugin LDev's Study Studio",
+  "owner": { "name": "LDev" },
+  "plugins": [
+    { "name": "ldevs-study-studio", "source": "./", "description": "Tutor de estudio con método LD" }
+  ]
+}

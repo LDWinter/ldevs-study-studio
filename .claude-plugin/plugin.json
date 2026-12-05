@@ -1,0 +1,10 @@
+{
+  "name": "ldevs-study-studio",
+  "displayName": "LDev's Study Studio",
+  "version": "0.1.0",
+  "description": "Tutor de estudio con método LD: clases por bloques, exámenes y seguimiento de errores",
+  "author": { "name": "LDev" },
+  "license": "MIT",
+  "repository": "https://github.com/LDWinter/ldevs-study-studio",
+  "keywords": ["estudio", "tutor", "clases", "examenes", "educacion"]
+}
